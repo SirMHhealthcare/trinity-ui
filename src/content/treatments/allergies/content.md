@@ -1,17 +1,51 @@
 ---
-title: "Allergies & Skin"
+title: "Allergic rhinitis"
 order: 3
-summary: "Allergies, eczema, psoriasis और skin problems के लिए natural remedies"
-cardDetail: "Skin conditions and allergies often indicate internal imbalances. Our treatment strengthens your immune system and reduces hypersensitivity, providing lasting relief from eczema, psoriasis, urticaria, and seasonal allergies without harsh topical treatments."
-pageTitle: "Allergies & Skin Treatment"
-seoTitle: "Homeopathy for Allergies & Skin Problems | Trinity"
-seoDescription: "Natural homeopathic care for eczema, psoriasis, urticaria and seasonal allergies. Lasting relief without suppressing symptoms. Online consultation."
+summary: "Allergic rhinitis is a common condition in which the nose becomes sensitive to certain substances in the
+environment."
+cardDetail: "When a sensitive person comes into contact with an allergen, the immune system reacts
+and causes inflammation inside the nose."
+pageTitle: "Allergic rhinitis: Causes, Symptoms and Homeopathic Management"
 ---
 
-Skin conditions और allergies अक्सर body की internal imbalances को express करने का तरीका होती हैं। चाहे आप eczema, psoriasis, urticaria या seasonal allergies से deal कर रहे हों, हमारा homeopathic approach underlying cause को target करके lasting relief provide करता है।
+# What is Allergic Rhinitis?
+Allergic rhinitis is a common condition in which the nose becomes sensitive to certain substances in the
+environment. When a sensitive person comes into contact with an allergen, the immune system reacts
+and causes inflammation inside the nose.
 
-Topical treatments के विपरीत जो सिर्फ symptoms suppress करते हैं, homeopathy अंदर से काम करती है - आपके immune system को strengthen करती है और hypersensitivity को reduce करती है। इसका मतलब है कम flare-ups और condition की severity में gradual reduction।
+It may cause **repeated sneezing, runny nose, blocked nose, itching in the nose and watery eyes**. Some
+people experience symptoms throughout the year, while others mainly suffer during particular seasons.
+Allergic rhinitis is sometimes called **nasal allergy** or **hay fever**.
 
-हमारा treatment dietary habits, stress levels और genetic predispositions जैसे various factors को consider करता है। हम carefully selected homeopathic remedies के साथ-साथ lifestyle modifications को include करते हुए एक comprehensive treatment plan बनाते हैं।
+## Common Symptoms of Allergic Rhinitis
+The symptoms may vary from person to person. Common symptoms include:
+- Frequent or repeated sneezing
+- Runny nose
+- Blocked or stuffy nose
+- Itching inside the nose
+- Watery or itchy eyes
+- Throat irritation
+- Post-nasal drip
+- Frequent throat clearing
+- Reduced sense of smell
+- Head heaviness or facial discomfort
+- Tiredness due to poor sleep
 
-कई patients जो सालों से chronic skin issues से struggle कर रहे थे, हमारे treatment से significant relief पाते हैं। Homeopathy की gentle nature इसे सभी ages के लिए suitable बनाती है, including infants और sensitive skin वाले elderly patients।
+## What Causes Allergic Rhinitis?
+Allergic rhinitis develops when the immune system reacts to normally harmless substances called
+allergens.
+
+### Common allergens include:
+1. **House Dust and Dust Mites** 
+Dust mites are microscopic organisms commonly found in bedding, mattresses, carpets and upholstered
+furniture. They are an important trigger for perennial allergic rhinitis.
+2. **Pollen**
+  Pollen from trees, grasses and weeds can trigger seasonal allergic rhinitis. Symptoms may
+become more noticeable during particular seasons.
+
+4. **Animal Dander**
+Proteins found in the skin flakes, saliva and other materials associated with cats, dogs and other animals
+can trigger symptoms in susceptible individuals.
+5. **Environmental Irritants**
+Smoke, strong perfumes, air pollution and chemical fumes may worsen nasal symptoms. These
+substances are not necessarily allergens but can irritate the nose.
