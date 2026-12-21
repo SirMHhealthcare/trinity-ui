@@ -11,7 +11,6 @@ export const bookingConfig = {
 export const bookingContent = {
   sectionBadge: "Appointment Book करें",
   sectionTitle: "अपनी सेहत की यात्रा शुरू करें",
-  sectionSubtitle: "Free Online Consultation Book करें",
   
   steps: {
     personal: {

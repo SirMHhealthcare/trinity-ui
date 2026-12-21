@@ -207,9 +207,6 @@ const BookingSection = () => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
             {bookingContent.sectionTitle}
           </h2>
-          <p className="text-muted-foreground text-lg">
-            {bookingContent.sectionSubtitle}
-          </p>
         </div>
 
         {/* Progress Steps - Now 3 steps */}

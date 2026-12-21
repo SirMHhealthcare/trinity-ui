@@ -1,27 +1,41 @@
 import { useState, useEffect } from "react";
 import { X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { shouldShowPromoPopup, PROMO_POPUP_CLOSED_EVENT } from "@/lib/promotions";
 
 interface WhatsAppChatProps {
   phoneNumber: string;
   defaultMessage?: string;
+  /** On pages with the offer pop-up: auto-open only after the pop-up is closed */
+  waitForPromoPopup?: boolean;
 }
 
-const WhatsAppChat = ({ phoneNumber, defaultMessage = "Namaste! Mujhe appointment book karna hai." }: WhatsAppChatProps) => {
+const WhatsAppChat = ({
+  phoneNumber,
+  defaultMessage = "Namaste! Mujhe appointment book karna hai.",
+  waitForPromoPopup = false,
+}: WhatsAppChatProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
     // Show button after a short delay
     const buttonTimer = setTimeout(() => setShowButton(true), 1000);
-    // Auto-open popup after 2 seconds
-    const popupTimer = setTimeout(() => setIsOpen(true), 2000);
+    // Auto-open popup after 2 seconds (or 2 seconds after the offer pop-up is closed)
+    let popupTimer: ReturnType<typeof setTimeout> | undefined;
+    const openLater = () => {
+      popupTimer = setTimeout(() => setIsOpen(true), 2000);
+    };
+    const waiting = waitForPromoPopup && shouldShowPromoPopup();
+    if (waiting) window.addEventListener(PROMO_POPUP_CLOSED_EVENT, openLater, { once: true });
+    else openLater();
 
     return () => {
       clearTimeout(buttonTimer);
       clearTimeout(popupTimer);
+      window.removeEventListener(PROMO_POPUP_CLOSED_EVENT, openLater);
     };
-  }, []);
+  }, [waitForPromoPopup]);
 
   const handleWhatsAppClick = () => {
     const encodedMessage = encodeURIComponent(defaultMessage);
