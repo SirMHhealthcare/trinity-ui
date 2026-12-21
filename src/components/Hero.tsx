@@ -2,9 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Shield, Award, Users, Sparkles } from "lucide-react";
 import { content, clinic } from "@/config";
 import logoImage from "@/assets/logo.png";
+import PromoVideo from "@/components/PromoVideo";
+import { getActivePromotion } from "@/lib/promotions";
 
 const Hero = () => {
   const { hero } = content;
+  const promo = getActivePromotion();
 
   const stats = [
     { icon: Users, value: hero.stats.patients.value, label: hero.stats.patients.label },
@@ -69,8 +72,11 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Clinic Logo Visual */}
+          {/* Offer video while a promotion is active, otherwise the clinic logo */}
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-slide-up">
+            {promo?.video ? (
+              <PromoVideo promo={{ ...promo, video: promo.video }} />
+            ) : (
             <div className="relative">
               {/* Main Logo Container */}
               <div className="w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 rounded-3xl bg-gradient-to-br from-card to-secondary shadow-elevated flex items-center justify-center p-8 border border-border">
@@ -96,6 +102,7 @@ const Hero = () => {
                 </div>
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>
