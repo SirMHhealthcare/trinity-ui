@@ -1,27 +1,73 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface WhatsAppChatProps {
   phoneNumber: string;
   defaultMessage?: string;
+  /**
+   * id of an element the chat box must not cover (e.g. the offer poster in the hero).
+   * While it is on screen the box does not open by itself; it opens once the element has
+   * been scrolled out of view, and closes again if the element comes back while that
+   * auto-opened box is still showing. A box the visitor opened themselves is left alone.
+   */
+  keepClearOfId?: string;
 }
 
-const WhatsAppChat = ({ phoneNumber, defaultMessage = "Namaste! Mujhe appointment book karna hai." }: WhatsAppChatProps) => {
+const WhatsAppChat = ({
+  phoneNumber,
+  defaultMessage = "Namaste! Mujhe appointment book karna hai.",
+  keepClearOfId,
+}: WhatsAppChatProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [showButton, setShowButton] = useState(false);
+  // "waiting" → may auto-open; "auto" → auto-opened by us; "done" → no more automatic changes
+  const autoState = useRef<"waiting" | "auto" | "done">("waiting");
 
   useEffect(() => {
     // Show button after a short delay
     const buttonTimer = setTimeout(() => setShowButton(true), 1000);
-    // Auto-open popup after 2 seconds
-    const popupTimer = setTimeout(() => setIsOpen(true), 2000);
+    let popupTimer: ReturnType<typeof setTimeout> | undefined;
+    const autoOpen = () => {
+      popupTimer = setTimeout(() => {
+        if (autoState.current !== "waiting") return;
+        autoState.current = "auto";
+        setIsOpen(true);
+      }, 2000);
+    };
+
+    const target = keepClearOfId ? document.getElementById(keepClearOfId) : null;
+    let observer: IntersectionObserver | undefined;
+    if (target && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        clearTimeout(popupTimer);
+        if (entry.isIntersecting) {
+          // the element is (back) on screen: take away a box we opened ourselves
+          if (autoState.current === "auto") {
+            autoState.current = "done";
+            setIsOpen(false);
+          }
+        } else if (autoState.current === "waiting") {
+          autoOpen();
+        }
+      });
+      observer.observe(target);
+    } else {
+      // Auto-open popup after 2 seconds
+      autoOpen();
+    }
 
     return () => {
       clearTimeout(buttonTimer);
       clearTimeout(popupTimer);
+      observer?.disconnect();
     };
-  }, []);
+  }, [keepClearOfId]);
+
+  const setOpenByVisitor = (open: boolean) => {
+    autoState.current = "done";
+    setIsOpen(open);
+  };
 
   const handleWhatsAppClick = () => {
     const encodedMessage = encodeURIComponent(defaultMessage);
@@ -33,7 +79,7 @@ const WhatsAppChat = ({ phoneNumber, defaultMessage = "Namaste! Mujhe appointmen
     <>
       {/* Floating WhatsApp Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setOpenByVisitor(!isOpen)}
         className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#128C7E] transition-all duration-300 flex items-center justify-center ${
           showButton ? "scale-100 opacity-100" : "scale-0 opacity-0"
         }`}
@@ -60,7 +106,7 @@ const WhatsAppChat = ({ phoneNumber, defaultMessage = "Namaste! Mujhe appointmen
             </div>
           </div>
           <button
-            onClick={() => setIsOpen(false)}
+            onClick={() => setOpenByVisitor(false)}
             className="hover:bg-white/10 rounded-full p-1 transition-colors"
           >
             <X className="w-5 h-5" />
