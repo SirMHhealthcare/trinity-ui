@@ -4,12 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar as CalendarIcon, Clock, CheckCircle2, ArrowRight, ArrowLeft, Loader2, CalendarPlus, Mail, MessageCircle } from "lucide-react";
+import { Calendar as CalendarIcon, Clock, Check, CheckCircle2, ArrowRight, ArrowLeft, Loader2, CalendarPlus, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useAvailableSlots } from "@/hooks/useAvailableSlots";
 import { format, addMonths, isToday, parse, isBefore } from "date-fns";
-import { bookingConfig, bookingContent } from "@/config";
+import { bookingConfig, bookingContent, clinic, getPrimaryDoctor } from "@/config";
+import { getActivePromotion } from "@/lib/promotions";
 import logo from "@/assets/logo.png";
 
 const BookingSection = () => {
@@ -196,21 +197,59 @@ const BookingSection = () => {
   today.setHours(0, 0, 0, 0); // Reset to start of day for accurate comparison
   const maxDate = addMonths(new Date(), bookingConfig.maxAdvanceBookingMonths);
 
+  const doctor = getPrimaryDoctor();
+  const promo = getActivePromotion();
+  const followUps =
+    clinic.policies.freeFollowupDays === 30 ? "1 month" : `${clinic.policies.freeFollowupDays} days`;
+  const offerEnds = promo
+    ? new Date(`${promo.showUntil}T12:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+    : "";
+  const bookingPoints = [
+    ...(promo?.bar ? [`${promo.bar}, until ${offerEnds}`] : []),
+    `Follow-ups free for ${followUps}`,
+    `Reschedule free up to ${clinic.policies.cancellationHours} hours before`,
+    "Private and confidential",
+  ];
+
   return (
-    <section id="booking" className="py-16 md:py-24 bg-gradient-to-b from-secondary/30 to-background">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">
-            {bookingContent.sectionBadge}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-            {bookingContent.sectionTitle}
+    <section id="booking" className="bg-cream scroll-mt-20">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-16 md:py-[88px] flex flex-wrap gap-10 lg:gap-12 items-start">
+        {/* Left: what you get */}
+        <div className="flex-[1_1_380px] min-w-0 flex flex-col gap-[18px]">
+          <p className="m-0 text-sm font-semibold tracking-[0.06em] uppercase text-primary">Book a consultation</p>
+          <h2 className="m-0 font-heading font-bold text-3xl md:text-[44px] leading-[1.12] text-foreground">
+            Start your treatment this week
           </h2>
+          <p className="m-0 text-[17px] text-muted-foreground">
+            Fill in your details, choose a time that suits you and your video consultation with {doctor.name} is booked.
+          </p>
+          <ul className="mt-1.5 p-0 list-none flex flex-col gap-3 text-base">
+            {bookingPoints.map((point) => (
+              <li key={point} className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-full bg-primary flex-none flex items-center justify-center">
+                  <Check className="w-4 h-4 text-primary-foreground" strokeWidth={3} />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 mb-0 text-[15px] text-muted-foreground">
+            Prefer to talk? Call{" "}
+            <a href={`tel:${clinic.contact.phone}`} className="font-semibold text-primary hover:underline">
+              {clinic.contact.phoneDisplay}
+            </a>{" "}
+            or{" "}
+            <a href={`https://wa.me/${clinic.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+              message on WhatsApp
+            </a>
+            .
+          </p>
         </div>
 
+        {/* Right: the booking form */}
+        <div className="flex-[1_1_460px] min-w-0">
         {/* Progress Steps - Now 3 steps */}
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-6">
           <div className="flex items-center gap-2 md:gap-4">
             {[1, 2, 3].map((s) => (
               <div key={s} className="flex items-center">
@@ -238,8 +277,8 @@ const BookingSection = () => {
         </div>
 
         {/* Form Container */}
-        <div className="max-w-2xl mx-auto">
-          <div className="bg-card rounded-2xl border border-border p-6 md:p-8 shadow-card">
+        <div>
+          <div className="bg-card rounded-[26px] border-t-8 border-primary p-6 md:p-8 shadow-elevated">
             {/* Step 1: Personal Details */}
             {step === 1 && (
               <div className="space-y-6 animate-fade-in">
@@ -613,6 +652,7 @@ const BookingSection = () => {
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </section>

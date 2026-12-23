@@ -1,76 +1,52 @@
-import { ClipboardList, Calendar, Video, LucideIcon } from "lucide-react";
-import { content, getPrimaryDoctor, clinic } from "@/config";
-
-const iconMap: Record<string, LucideIcon> = {
-  ClipboardList,
-  Calendar,
-  Video,
-};
+import { Check } from "lucide-react";
+import { clinic, getPrimaryDoctor } from "@/config";
 
 const HowItWorks = () => {
-  const { howItWorks } = content;
   const doctor = getPrimaryDoctor();
-  const colors = ["bg-primary", "bg-leaf-green", "bg-accent"];
-  const icons = [ClipboardList, Calendar, Video];
+  const drShort = doctor.name.replace(/^Dr\.\s*(\S+\s+)?/, "Dr. ");
+  const hours = clinic.policies.cancellationHours;
+  const followUps =
+    clinic.policies.freeFollowupDays === 30 ? "1 month" : `${clinic.policies.freeFollowupDays} days`;
+
+  const steps = [
+    { title: "Tell us your concern", text: "A short form: your details and what's troubling you." },
+    { title: "Pick a time that suits you", text: `Choose a slot. Reschedule free up to ${hours} hours before.` },
+    { title: `Video call with ${drShort}`, text: "An unhurried consultation and a personal treatment plan." },
+  ];
 
   return (
-    <section id="process" className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <span className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">
-            {howItWorks.badge}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-            {howItWorks.headline}
+    <section id="how" className="bg-secondary scroll-mt-20">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-16 md:py-20 flex flex-col gap-10">
+        <div className="flex flex-col gap-2 max-w-[640px]">
+          <p className="m-0 text-sm font-semibold tracking-[0.06em] uppercase text-primary">From home, anywhere in India</p>
+          <h2 className="m-0 font-heading font-bold text-3xl md:text-[44px] leading-[1.12] text-foreground">
+            How an online consultation works
           </h2>
-          <p className="text-muted-foreground text-lg">
-            {howItWorks.description}
-          </p>
         </div>
 
-        {/* Steps */}
-        <div className="relative">
-          {/* Connection Line - Desktop */}
-          <div className="hidden lg:block absolute top-24 left-[16%] right-[16%] h-1 bg-gradient-to-r from-primary via-leaf-green to-accent rounded-full" />
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 list-none p-0 m-0">
+          {steps.map((s, i) => (
+            <li key={s.title} className="bg-white rounded-[22px] p-7 flex flex-col gap-3">
+              <span className="w-14 h-16 rounded-t-full rounded-b-xl bg-deep text-white font-heading font-bold text-[30px] flex items-center justify-center pt-1.5">
+                {i + 1}
+              </span>
+              <span className="font-semibold text-[19px] text-foreground">{s.title}</span>
+              <span className="text-[15px] text-muted-foreground">{s.text}</span>
+            </li>
+          ))}
+        </ol>
 
-          <div className="grid sm:grid-cols-3 gap-8">
-            {howItWorks.steps.map((item, index) => {
-              const IconComponent = icons[index];
-              return (
-                <div key={item.step} className="relative text-center group">
-                  {/* Step Number */}
-                  <div className={`w-20 h-20 mx-auto ${colors[index]} rounded-full flex items-center justify-center mb-6 shadow-card group-hover:scale-110 transition-transform duration-300 relative z-10`}>
-                    <IconComponent className="w-10 h-10 text-primary-foreground" />
-                  </div>
-                  
-                  {/* Step Badge */}
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 w-8 h-8 bg-card border-2 border-primary rounded-full flex items-center justify-center z-20">
-                    <span className="text-primary font-bold text-sm">{item.step}</span>
-                  </div>
-
-                  <h3 className="font-heading font-semibold text-xl text-foreground mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground">
-                    {item.description.includes("Dr.") ? item.description : item.description.replace("Online मिलें", `${doctor.name} से online मिलें`)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Info Box */}
-        <div className="mt-12 md:mt-16 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 border border-border rounded-2xl p-6 md:p-8 text-center">
-          <h3 className="font-heading font-semibold text-xl text-foreground mb-2">
-            {howItWorks.infoBox.title}
-          </h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            <strong>Free Follow-ups:</strong> {howItWorks.infoBox.freeFollowups}
-            <br />
-            <strong>आसान Cancellation:</strong> {howItWorks.infoBox.cancellation}
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-5 bg-deep text-white rounded-[18px] px-6 py-5">
+          <span className="flex items-center gap-2.5 text-base">
+            <Check className="w-[22px] h-[22px] text-amber shrink-0" strokeWidth={2.5} />
+            All follow-ups free for {followUps} after your first consultation
+          </span>
+          <a
+            href="#booking"
+            className="inline-flex items-center min-h-[48px] px-5 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+          >
+            Book your slot
+          </a>
         </div>
       </div>
     </section>

@@ -1,207 +1,145 @@
 import { useState } from "react";
-import { Star, Quote, Play, X, ExternalLink } from "lucide-react";
-import { testimonials as testimonialsData, content } from "@/config";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Testimonial } from "@/config/testimonials";
-import { Button } from "@/components/ui/button";
+import { Star, Play, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { testimonials, content } from "@/config";
+import type { Testimonial } from "@/config/testimonials";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+
+const TINTS = [
+  { bg: "#FBE3E4", fg: "#A3364A" },
+  { bg: "#ECE4F6", fg: "#5B3E8C" },
+  { bg: "#FCE4D6", fg: "#9A4520" },
+  { bg: "#DDEEF7", fg: "#1F5F86" },
+  { bg: "#E2EFE3", fg: "#2B6A43" },
+  { bg: "#FCEBCB", fg: "#8F5406" },
+];
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+
+const PER_PAGE = 3;
 
 const Testimonials = () => {
-  const { testimonials: testimonialsContent } = content;
+  const [page, setPage] = useState(0);
   const [activeVideo, setActiveVideo] = useState<Testimonial | null>(null);
+  const rating = content.testimonials.trustIndicators.rating.value;
+  const pages = Math.max(1, Math.ceil(testimonials.length / PER_PAGE));
+  const visible = testimonials.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
 
   return (
-    <section id="testimonials" className="py-16 md:py-24 bg-primary/5">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
-            {testimonialsContent.badge}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-            {testimonialsContent.headline}
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            {testimonialsContent.description}
-          </p>
-        </div>
-
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {testimonialsData.map((testimonial) => (
-            <div
-              key={testimonial.id}
-              className="bg-card p-6 rounded-2xl border border-border shadow-card hover:shadow-elevated transition-all duration-300"
-            >
-              {/* Quote Icon */}
-              <Quote className="w-10 h-10 text-primary/20 mb-4" />
-
-              {/* Rating */}
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-gold text-gold" />
+    <section id="reviews" className="bg-deep text-white scroll-mt-20">
+      <span id="testimonials" className="block relative -top-20" aria-hidden="true" />
+      <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-16 md:py-20 flex flex-col gap-9">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="flex flex-col gap-2.5">
+            <h2 className="m-0 font-heading font-bold text-3xl md:text-[44px] leading-[1.12] text-white">What patients say</h2>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-heading font-bold text-[30px] text-amber">{rating}</span>
+              <span className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="w-[18px] h-[18px] fill-amber text-amber" aria-hidden="true" />
                 ))}
-              </div>
-
-              {/* Media Content (for image/video testimonials) */}
-              {testimonial.type === "image" && testimonial.mediaUrl && (
-                <div className="mb-4 rounded-lg overflow-hidden">
-                  <img 
-                    src={testimonial.mediaUrl} 
-                    alt={`${testimonial.name} testimonial`}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              )}
-
-              {testimonial.type === "video" && testimonial.mediaUrl && (
-                <div 
-                  className="mb-4 rounded-lg overflow-hidden relative group cursor-pointer"
-                  onClick={() => setActiveVideo(testimonial)}
-                >
-                  <img 
-                    src={testimonial.thumbnailUrl || testimonial.mediaUrl} 
-                    alt={`${testimonial.name} video testimonial`}
-                    className="w-full h-auto object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
-                    <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-6 h-6 text-primary-foreground ml-1" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {testimonial.type === "facebook-video" && testimonial.facebookEmbedUrl && (
-                <div 
-                  className="mb-4 rounded-lg overflow-hidden relative group cursor-pointer"
-                  onClick={() => setActiveVideo(testimonial)}
-                >
-                  {testimonial.thumbnailUrl ? (
-                    <img 
-                      src={testimonial.thumbnailUrl} 
-                      alt={`${testimonial.name} video testimonial`}
-                      className="w-full h-auto object-cover aspect-square"
-                    />
-                  ) : (
-                    <div className="w-full aspect-square bg-muted flex items-center justify-center">
-                      <Play className="w-12 h-12 text-muted-foreground" />
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
-                    <div className="w-14 h-14 bg-[#1877F2] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-6 h-6 text-white ml-1" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Text */}
-              <p className="text-foreground leading-relaxed mb-6">
-                "{testimonial.text}"
-              </p>
-
-              {/* Author */}
-              <div className="pt-4 border-t border-border">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                  </div>
-                  {testimonial.googleReviewUrl && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="shrink-0 text-xs gap-1.5"
-                      asChild
-                    >
-                      <a 
-                        href={testimonial.googleReviewUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        View on Google
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
+              </span>
+              <span className="text-[15px] text-on-deep-muted">Google rating</span>
             </div>
-          ))}
+          </div>
+          {pages > 1 && (
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPage((p) => (p - 1 + pages) % pages)}
+                aria-label="Previous reviews"
+                className="w-12 h-12 rounded-full border-[1.5px] border-white/40 flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <span className="text-sm text-on-deep-muted tabular-nums" aria-live="polite">
+                {page + 1} / {pages}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPage((p) => (p + 1) % pages)}
+                aria-label="Next reviews"
+                className="w-12 h-12 rounded-full bg-amber text-[#1F1A10] flex items-center justify-center hover:brightness-95 transition"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Trust Indicators */}
-        <div className="mt-12 md:mt-16 flex flex-wrap justify-center gap-8 md:gap-16">
-          <div className="text-center">
-            <p className="text-3xl md:text-4xl font-heading font-bold text-primary">
-              {testimonialsContent.trustIndicators.rating.value}
-            </p>
-            <div className="flex justify-center gap-1 my-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-gold text-gold" />
-              ))}
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {testimonialsContent.trustIndicators.rating.label}
-            </p>
-          </div>
-          <div className="text-center">
-            <p className="text-3xl md:text-4xl font-heading font-bold text-primary">
-              {testimonialsContent.trustIndicators.patients.value}
-            </p>
-            <p className="text-sm text-muted-foreground mt-2">
-              {testimonialsContent.trustIndicators.patients.label}
-            </p>
-          </div>
-          <div className="text-center">
-            <p className="text-3xl md:text-4xl font-heading font-bold text-primary">
-              {testimonialsContent.trustIndicators.experience.value}
-            </p>
-            <p className="text-sm text-muted-foreground mt-2">
-              {testimonialsContent.trustIndicators.experience.label}
-            </p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[18px]">
+          {visible.map((t, i) => {
+            const tint = TINTS[(page * PER_PAGE + i) % TINTS.length];
+            const isVideo = t.type === "facebook-video" && !!t.facebookEmbedUrl;
+            return (
+              <figure key={t.id} className="m-0 bg-white text-foreground rounded-[22px] p-6 md:p-[26px] flex flex-col gap-3.5">
+                <span className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
+                  {Array.from({ length: t.rating }).map((_, k) => (
+                    <Star key={k} className="w-4 h-4 fill-gold text-gold" aria-hidden="true" />
+                  ))}
+                </span>
+                {isVideo && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(t)}
+                    className="relative w-full aspect-video rounded-xl overflow-hidden bg-secondary flex items-center justify-center group"
+                    aria-label={`Watch ${t.name}'s video review`}
+                  >
+                    {t.thumbnailUrl && <img src={t.thumbnailUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />}
+                    <span className="relative w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Play className="w-6 h-6 ml-1" />
+                    </span>
+                  </button>
+                )}
+                <blockquote className="m-0 text-base leading-relaxed flex-1 line-clamp-[8]">“{t.text}”</blockquote>
+                <figcaption className="flex items-center gap-3 border-t border-border pt-3.5">
+                  <span
+                    className="w-[42px] h-[42px] rounded-full font-semibold flex items-center justify-center shrink-0"
+                    style={{ background: tint.bg, color: tint.fg }}
+                  >
+                    {initials(t.name)}
+                  </span>
+                  <span className="flex flex-col leading-snug min-w-0">
+                    <span className="font-semibold text-[15px]">{t.name}</span>
+                    <span className="text-[13px] text-muted-foreground">
+                      {t.location}
+                      {t.googleReviewUrl ? (
+                        <>
+                          {" · "}
+                          <a href={t.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+                            Google review <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </>
+                      ) : isVideo ? (
+                        " · Video review"
+                      ) : null}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
 
-      {/* Video Lightbox Modal */}
-      <Dialog open={!!activeVideo} onOpenChange={() => setActiveVideo(null)}>
-        <DialogContent className="max-w-4xl w-[95vw] p-0 bg-black border-none">
-          <button
-            onClick={() => setActiveVideo(null)}
-            className="absolute right-3 top-3 z-10 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
-          >
-            <X className="w-5 h-5 text-white" />
-          </button>
-          {activeVideo?.type === "facebook-video" && activeVideo?.facebookEmbedUrl && (
+      <Dialog open={!!activeVideo} onOpenChange={(open) => !open && setActiveVideo(null)}>
+        <DialogContent aria-describedby={undefined} className="max-w-lg p-4">
+          <DialogTitle className="text-base">{activeVideo ? `${activeVideo.name} — video review` : "Video review"}</DialogTitle>
+          {activeVideo?.facebookEmbedUrl && (
             <div className="aspect-square w-full max-w-[476px] mx-auto">
               <iframe
                 src={activeVideo.facebookEmbedUrl}
-                className="w-full h-full rounded-lg"
-                style={{ border: "none", overflow: "hidden" }}
+                title={`${activeVideo.name} video review`}
+                className="w-full h-full rounded-lg border-0"
                 scrolling="no"
-                frameBorder="0"
-                allowFullScreen={true}
+                allowFullScreen
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               />
-            </div>
-          )}
-          {activeVideo?.type === "video" && activeVideo?.mediaUrl && (
-            <div className="aspect-video w-full">
-              <video
-                src={activeVideo.mediaUrl}
-                controls
-                autoPlay
-                className="w-full h-full rounded-lg"
-              >
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          )}
-          {activeVideo && (
-            <div className="p-4 bg-card">
-              <p className="font-semibold text-foreground">{activeVideo.name}</p>
-              <p className="text-sm text-muted-foreground">{activeVideo.location}</p>
             </div>
           )}
         </DialogContent>

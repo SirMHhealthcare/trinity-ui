@@ -1,112 +1,53 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
-import { content } from "@/config";
 import { treatments } from "@/lib/treatments";
-import LogoWatermark from "./LogoWatermark";
 
-const Services = () => {
-  const { services: servicesContent } = content;
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  const toggleExpand = (id: string) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
-
-  return (
-    <section id="treatments" className="py-16 md:py-24 bg-secondary/30 relative overflow-hidden">
-      {/* Logo Watermarks */}
-      <LogoWatermark className="top-20 left-5" size="lg" opacity={0.04} />
-      <LogoWatermark className="bottom-20 right-5" size="md" opacity={0.03} />
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
-            {servicesContent.badge}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-            {servicesContent.headline}
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            {servicesContent.description}
+const Services = () => (
+  <section id="treatments" className="bg-peach scroll-mt-20">
+    <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-16 md:py-20">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-9">
+        <div className="flex flex-col gap-2 max-w-[620px]">
+          <p className="m-0 text-sm font-semibold tracking-[0.06em] uppercase text-primary">Conditions</p>
+          <h2 className="m-0 font-heading font-bold text-3xl md:text-[44px] leading-[1.12] text-foreground">What we treat</h2>
+          <p className="m-0 text-[17px] text-muted-foreground">
+            Chronic and recurring problems that haven't settled with other treatment.
           </p>
         </div>
-
-        {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-start">
-          {treatments.map((service, index) => {
-            const isExpanded = expandedId === service.id;
-            
-            return (
-              <div
-                key={service.id}
-                className="group bg-card rounded-2xl border border-border hover:border-primary/30 transition-all duration-300 card-hover overflow-hidden cursor-pointer self-start"
-                style={{ animationDelay: `${index * 100}ms` }}
-                onClick={() => toggleExpand(service.id)}
-              >
-                {/* Image */}
-                <div className="relative aspect-[3/2] overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={`${service.title} — homeopathic treatment at Trinity Homeopathy`}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3
-                      className="font-heading font-semibold text-lg text-foreground mb-2 line-clamp-1"
-                      title={service.title}
-                    >
-                      {service.title}
-                    </h3>
-                    <ChevronDown 
-                      className={`w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform duration-300 ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-                  {/* Summary: fixed at 2 lines (…) so every card is the same height; full text when expanded */}
-                  <p
-                    className={`text-muted-foreground text-sm leading-relaxed min-h-[calc(2*1.625*0.875rem)] ${
-                      isExpanded ? "" : "line-clamp-2"
-                    }`}
-                  >
-                    {service.summary}
-                  </p>
-                  
-                  {/* Expanded Content */}
-                  <div 
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isExpanded ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                        {service.cardDetail}
-                      </p>
-                      <Link
-                        to={`/treatment/${service.id}`}
-                        className="inline-block text-primary text-sm font-medium hover:underline"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.scrollTo(0, 0);
-                        }}
-                      >
-                        See more →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <a href="#booking" className="font-semibold text-[15px] text-primary hover:underline">
+          Not sure? Ask Dr. Khan →
+        </a>
       </div>
-    </section>
-  );
-};
+
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 list-none p-0 m-0">
+        {treatments.map((t) => (
+          <li key={t.id}>
+            <Link
+              to={`/treatment/${t.id}`}
+              onClick={() => window.scrollTo(0, 0)}
+              className="group h-full flex flex-col bg-white border border-border rounded-2xl sm:rounded-[20px] overflow-hidden shadow-card hover:border-primary/40 hover:-translate-y-0.5 transition-all"
+            >
+              <span className="block aspect-[3/2] overflow-hidden bg-muted">
+                <img
+                  src={t.image}
+                  alt={`${t.title} — homeopathic treatment at Trinity Homeopathy`}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </span>
+              <span className="flex flex-col flex-1 gap-1.5 p-3.5 sm:p-5">
+                <span className="font-semibold text-[15px] sm:text-[17px] leading-snug text-foreground line-clamp-2 sm:line-clamp-1" title={t.title}>
+                  {t.title}
+                </span>
+                <span className="text-[13px] sm:text-sm text-muted-foreground leading-[1.45] line-clamp-2">
+                  {t.summary}
+                </span>
+                <span className="mt-auto pt-1 text-[13px] sm:text-sm font-semibold text-primary">Read more →</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Services;
