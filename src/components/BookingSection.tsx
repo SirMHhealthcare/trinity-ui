@@ -556,7 +556,7 @@ const BookingSection = () => {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">{bookingContent.confirmation.labels.date}</span>
                     <span className="font-medium text-foreground">
-                      {formData.date && new Date(formData.date).toLocaleDateString("hi-IN", {
+                      {formData.date && new Date(formData.date).toLocaleDateString("en-IN", {
                         weekday: "long",
                         day: "numeric",
                         month: "long",
@@ -598,7 +598,7 @@ const BookingSection = () => {
                     size="lg" 
                     className="w-full bg-green-50 border-green-200 hover:bg-green-100 text-green-700"
                     onClick={() => {
-                      const dateStr = formData.date && new Date(formData.date).toLocaleDateString("hi-IN", {
+                      const dateStr = formData.date && new Date(formData.date).toLocaleDateString("en-IN", {
                         weekday: "long",
                         day: "numeric",
                         month: "long",
