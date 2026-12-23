@@ -16,7 +16,7 @@ interface WhatsAppChatProps {
 
 const WhatsAppChat = ({
   phoneNumber,
-  defaultMessage = "Namaste! Mujhe appointment book karna hai.",
+  defaultMessage = "Hello! I would like to book an appointment.",
   keepClearOfId,
 }: WhatsAppChatProps) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -117,9 +117,9 @@ const WhatsAppChat = ({
         <div className="p-4 bg-[#ECE5DD] min-h-[120px]">
           <div className="bg-white rounded-lg p-3 shadow-sm max-w-[85%]">
             <p className="text-sm text-foreground">
-              नमस्ते! 👋 आपकी सेहत से जुड़ी कोई भी बात हो, हम यहाँ हैं। WhatsApp पर संपर्क करें!
+              Hello! 👋 Whatever your health concern, we're here to help. Message us on WhatsApp!
             </p>
-            <p className="text-[10px] text-muted-foreground mt-1 text-right">अभी</p>
+            <p className="text-[10px] text-muted-foreground mt-1 text-right">now</p>
           </div>
         </div>
 
@@ -130,7 +130,7 @@ const WhatsAppChat = ({
             className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-medium"
           >
             <MessageCircle className="w-4 h-4 mr-2" />
-            WhatsApp पर Chat करें
+            Chat on WhatsApp
           </Button>
         </div>
       </div>
