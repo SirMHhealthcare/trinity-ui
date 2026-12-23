@@ -8,7 +8,6 @@ import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import WhatsAppChat from "@/components/WhatsAppChat";
 import SEOSchema from "@/components/SEOSchema";
-import PromoPopup from "@/components/PromoPopup";
 
 const Index = () => {
   return (
@@ -24,8 +23,7 @@ const Index = () => {
         <Testimonials />
       </main>
       <Footer />
-      <WhatsAppChat phoneNumber="919782301786" waitForPromoPopup />
-      <PromoPopup />
+      <WhatsAppChat phoneNumber="919782301786" />
     </div>
   );
 };
