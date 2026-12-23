@@ -23,7 +23,7 @@ const Index = () => {
         <Testimonials />
       </main>
       <Footer />
-      <WhatsAppChat phoneNumber="919782301786" />
+      <WhatsAppChat phoneNumber="919782301786" keepClearOfId="hero-offer" />
     </div>
   );
 };
