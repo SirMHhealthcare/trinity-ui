@@ -9,16 +9,16 @@ export const bookingConfig = {
 };
 
 export const bookingContent = {
-  sectionBadge: "Appointment Book करें",
-  sectionTitle: "अपनी सेहत की यात्रा शुरू करें",
+  sectionBadge: "Book an appointment",
+  sectionTitle: "Start your journey to better health",
   
   steps: {
     personal: {
-      title: "आपकी जानकारी",
+      title: "Your details",
       stepLabel: "Step 1 of 3",
     },
     dateTime: {
-      title: "तारीख़ और समय चुनें",
+      title: "Choose a date and time",
       stepLabel: "Step 2 of 3",
     },
     confirmation: {
@@ -28,62 +28,62 @@ export const bookingContent = {
   
   form: {
     labels: {
-      name: "पूरा नाम *",
-      age: "उम्र (Optional)",
-      gender: "Gender (Optional)",
-      phone: "Phone Number *",
-      email: "Email Address *",
-      concern: "Health Concern (Optional)",
-      selectDate: "तारीख़ चुनें",
-      selectTime: "समय चुनें",
+      name: "Full name *",
+      age: "Age (optional)",
+      gender: "Gender (optional)",
+      phone: "Phone number *",
+      email: "Email address *",
+      concern: "Health concern (optional)",
+      selectDate: "Choose a date",
+      selectTime: "Choose a time",
     },
     placeholders: {
-      name: "अपना नाम लिखें",
-      age: "आपकी उम्र",
+      name: "Your full name",
+      age: "Your age",
       phone: "+91 98765 43xxx",
       email: "your@email.com",
-      concern: "अपनी health problem संक्षेप में बताएँ...",
-      selectDate: "तारीख़ चुनें",
+      concern: "Briefly describe your health concern...",
+      selectDate: "Choose a date",
     },
     genderOptions: [
-      { value: "", label: "चुनें" },
-      { value: "male", label: "Male (पुरुष)" },
-      { value: "female", label: "Female (महिला)" },
-      { value: "other", label: "Other (अन्य)" },
+      { value: "", label: "Select" },
+      { value: "male", label: "Male" },
+      { value: "female", label: "Female" },
+      { value: "other", label: "Other" },
     ],
     validation: {
-      phoneInvalid: "Phone number में सिर्फ digits, + और spaces हो सकते हैं",
-      phoneMinDigits: "Phone number कम से कम 10 digits होना चाहिए",
-      emailInvalid: "सही email address डालें",
-      ageInvalid: "उम्र 1 से 120 के बीच होनी चाहिए",
+      phoneInvalid: "Phone number can only contain digits, + and spaces",
+      phoneMinDigits: "Phone number must have at least 10 digits",
+      emailInvalid: "Please enter a valid email address",
+      ageInvalid: "Age must be between 1 and 120",
     },
   },
   
   buttons: {
-    next: "आगे बढ़ें",
-    back: "वापस",
-    bookAppointment: "Appointment Book करें",
+    next: "Continue",
+    back: "Back",
+    bookAppointment: "Book appointment",
     booking: "Booking...",
     addToCalendar: "Calendar",
     shareWhatsApp: "WhatsApp",
-    bookAnother: "एक और Appointment book करें",
+    bookAnother: "Book another appointment",
   },
   
   messages: {
-    slotsLoading: "Slots load हो रहे हैं...",
-    selectDateFirst: "पहले तारीख़ चुनें",
+    slotsLoading: "Loading available slots...",
+    selectDateFirst: "Choose a date first",
     booked: "Booked",
-    confirmationNotice: "Appointment details save करने के लिए WhatsApp share करें या Calendar में add करें।",
+    confirmationNotice: "Save your appointment details by sharing them on WhatsApp or adding them to your calendar.",
   },
   
   toasts: {
     bookingSuccess: {
       title: "Appointment Booked! 🎉",
-      description: "आपकी appointment successfully book हो गई है।",
+      description: "Your appointment has been booked successfully.",
     },
     bookingFailed: {
       title: "Booking Failed",
-      description: "कुछ गड़बड़ हो गई। कृपया फिर से try करें।",
+      description: "Something went wrong. Please try again.",
     },
     fillRequired: {
       title: "Please fill all required fields",
@@ -98,9 +98,9 @@ export const bookingContent = {
   
   confirmation: {
     labels: {
-      name: "नाम",
-      date: "तारीख़",
-      time: "समय",
+      name: "Name",
+      date: "Date",
+      time: "Time",
       email: "Email",
       ref: "Ref:",
     },
@@ -118,8 +118,8 @@ export const bookingContent = {
 📋 *Trinity Homeopathy*
 👨‍⚕️ Dr. Mohsin Khan
 
-📅 तारीख़: ${dateStr}
-🕐 समय: ${time}
+📅 Date: ${dateStr}
+🕐 Time: ${time}
 ${appointmentRef ? `🔖 Ref: ${appointmentRef}` : ""}
 
 🏥 Online Video Consultation
