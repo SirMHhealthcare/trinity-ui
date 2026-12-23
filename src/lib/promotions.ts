@@ -2,7 +2,8 @@
  * Promotion (offer) loader.
  *
  * Every folder in src/content/promotions/ is one offer. A folder can contain:
- *   promo.md          – front matter: title, showUntil (YYYY-MM-DD), optional showFrom and link
+ *   promo.md          – front matter: title, showUntil (YYYY-MM-DD), optional showFrom, link,
+ *                       bar (text for the strip at the top of every page) and cta (main button label)
  *   image.jpg         – shown in the homepage hero in place of the clinic logo
  *   video.mp4         – optional: shown in the hero instead of the image (plays silently, sound button)
  *   video-poster.jpg  – optional still frame shown before the video starts
@@ -18,6 +19,10 @@ export interface Promotion {
   link: string;
   showFrom?: string;
   showUntil: string;
+  /** Short text for the strip at the top of every page */
+  bar?: string;
+  /** Label for the main booking button while the offer is live */
+  cta?: string;
   video?: string;
   videoPoster?: string;
   image?: string;
@@ -65,6 +70,8 @@ export const promotions: Promotion[] = Object.entries(promoFiles)
       link: str("link") || "#booking",
       showFrom: showFrom || undefined,
       showUntil,
+      bar: str("bar") || undefined,
+      cta: str("cta") || undefined,
       video: videos[id],
       videoPoster: posters[id],
       image: images[id],
@@ -81,3 +88,7 @@ const isActive = (p: Promotion, now: Date) =>
 /** The offer to show right now (the one ending soonest), or undefined. */
 export const getActivePromotion = (now = new Date()) => promotions.find(p => isActive(p, now));
 
+
+/** Whole days left until the end of showUntil (India time), at least 0. */
+export const daysLeft = (p: Promotion, now = new Date()) =>
+  Math.max(0, Math.ceil((new Date(`${p.showUntil}T23:59:59+05:30`).getTime() - now.getTime()) / 86400000));

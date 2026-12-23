@@ -61,7 +61,7 @@ const TreatmentPage = () => {
 
       <Header />
       
-      <main className="pt-20 pb-24">
+      <main className="pb-24">
         {/* Hero Section */}
         <div className="relative h-64 md:h-80 overflow-hidden">
           <img

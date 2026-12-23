@@ -18,7 +18,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["Playfair Display", "serif"],
+        heading: ["Poppins", "system-ui", "sans-serif"],
         body: ["Poppins", "sans-serif"],
       },
       colors: {
@@ -61,6 +61,11 @@ export default {
         cream: "hsl(var(--cream))",
         "warm-white": "hsl(var(--warm-white))",
         gold: "hsl(var(--gold))",
+        deep: "hsl(var(--deep))",
+        deepest: "hsl(var(--deepest))",
+        "on-deep-muted": "hsl(var(--on-deep-muted))",
+        peach: "hsl(var(--peach))",
+        amber: "hsl(var(--amber))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

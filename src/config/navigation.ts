@@ -5,21 +5,18 @@ export interface NavItem {
 }
 
 export const mainNavigation: NavItem[] = [
-  { label: "Home", href: "#home" },
   { label: "Treatments", href: "#treatments" },
-  { label: "About Us", href: "#about" },
-  { label: "Our Team", href: "#team" },
-  { label: "Reviews", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "How it works", href: "#how" },
+  { label: "Dr. Khan", href: "#doctor" },
+  { label: "Reviews", href: "#reviews" },
 ];
 
 export const footerQuickLinks: NavItem[] = [
-  { label: "Home", href: "#home" },
   { label: "Treatments", href: "#treatments" },
-  { label: "About Us", href: "#about" },
-  { label: "Our Team", href: "#team" },
-  { label: "Book Appointment", href: "#booking" },
-  { label: "Contact", href: "#contact" },
+  { label: "How it works", href: "#how" },
+  { label: "Dr. Khan", href: "#doctor" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "Book a consultation", href: "#booking" },
 ];
 
 export const legalLinks: NavItem[] = [
