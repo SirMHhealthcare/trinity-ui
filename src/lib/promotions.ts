@@ -3,9 +3,9 @@
  *
  * Every folder in src/content/promotions/ is one offer. A folder can contain:
  *   promo.md          – front matter: title, showUntil (YYYY-MM-DD), optional showFrom and link
- *   video.mp4         – shown in the homepage hero in place of the logo (plays silently, sound button)
+ *   image.jpg         – shown in the homepage hero in place of the clinic logo
+ *   video.mp4         – optional: shown in the hero instead of the image (plays silently, sound button)
  *   video-poster.jpg  – optional still frame shown before the video starts
- *   image.jpg         – shown as a pop-up when someone opens the homepage (once per visit)
  *
  * An offer only appears between showFrom and the end of showUntil (India time), then
  * disappears automatically. See src/content/promotions/README.md.
@@ -81,18 +81,3 @@ const isActive = (p: Promotion, now: Date) =>
 /** The offer to show right now (the one ending soonest), or undefined. */
 export const getActivePromotion = (now = new Date()) => promotions.find(p => isActive(p, now));
 
-/* ---- Pop-up coordination (so other pop-ups, e.g. WhatsApp, can wait for the offer) ---- */
-
-export const PROMO_SEEN_KEY = "trinity-promo-seen";
-export const PROMO_POPUP_CLOSED_EVENT = "trinity:promo-popup-closed";
-
-/** True when the homepage will show the offer pop-up on this visit. */
-export const shouldShowPromoPopup = (now = new Date()) => {
-  const promo = getActivePromotion(now);
-  if (!promo?.image) return false;
-  try {
-    return sessionStorage.getItem(PROMO_SEEN_KEY) !== promo.id;
-  } catch {
-    return true;
-  }
-};

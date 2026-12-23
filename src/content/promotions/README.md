@@ -5,11 +5,11 @@ Each folder here is one offer shown on the homepage. No code changes are needed.
 | File               | Shown where                                                        |
 | ------------------ | ------------------------------------------------------------------ |
 | `promo.md`         | Settings (below). Required.                                        |
-| `video.mp4`        | Homepage hero, in place of the logo. Plays silently on loop with a Sound button; clicking it goes to `link`. Landscape (16:9) works best. |
+| `image.jpg`        | Homepage hero, in place of the clinic logo, for as long as the offer runs. Clicking it goes to `link`. Portrait or square works best. |
+| `video.mp4`        | Optional. Shown in the hero instead of the image: plays silently on loop with a Sound button; clicking it goes to `link`. Landscape (16:9) works best. |
 | `video-poster.jpg` | Optional still frame shown before the video starts playing.        |
-| `image.jpg`        | Pop-up shown 1.5 s after the homepage opens, once per visit. Clicking it goes to `link`. Portrait works best on phones. |
 
-You can supply a video, an image, or both (`.png`/`.webp` images and `.webm` video also work).
+Supply an image, a video, or both; if both are present the video is used (`.png`/`.webp` images and `.webm` video also work).
 
 ## promo.md
 
@@ -22,7 +22,7 @@ link: "#booking"
 ---
 ```
 
-- `title` – used as the accessible description of the video and image (screen readers, search engines).
+- `title` – used as the accessible description of the image or video (screen readers, search engines).
 - `showUntil` – last day the offer is shown (inclusive, India time). After that it disappears
   automatically and the hero goes back to the clinic logo. Required.
 - `showFrom` – optional first day to show it. Leave it out to show it straight away.

@@ -72,10 +72,17 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Offer video while a promotion is active, otherwise the clinic logo */}
+          {/* While an offer is live: its video or poster; otherwise the clinic logo */}
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-slide-up">
             {promo?.video ? (
               <PromoVideo promo={{ ...promo, video: promo.video }} />
+            ) : promo?.image ? (
+              <a
+                href={promo.link}
+                className="block w-full max-w-sm md:max-w-md rounded-3xl overflow-hidden shadow-elevated border border-border bg-card hover:shadow-xl transition-shadow"
+              >
+                <img src={promo.image} alt={promo.title} className="w-full h-auto" loading="eager" />
+              </a>
             ) : (
             <div className="relative">
               {/* Main Logo Container */}
