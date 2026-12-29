@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
+import { DEFAULT_OG_IMAGE } from "@/lib/treatmentMeta";
 
 export const SITE_URL = "https://trinityhomeopathy.com";
 
@@ -10,6 +11,8 @@ interface PageMetaProps {
   url?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
+  /** Absolute image URL for link previews; defaults to the site-wide share image. */
+  image?: string;
   children?: React.ReactNode;
 }
 
@@ -18,7 +21,7 @@ interface PageMetaProps {
  * Static tags in index.html carry data-rh="true", so react-helmet-async
  * replaces them instead of duplicating them on every route.
  */
-const PageMeta = ({ title, description, url, ogType = "website", noindex, children }: PageMetaProps) => {
+const PageMeta = ({ title, description, url, ogType = "website", noindex, image, children }: PageMetaProps) => {
   const { pathname } = useLocation();
   const path = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const canonical = url ?? `${SITE_URL}${path}`;
@@ -35,6 +38,10 @@ const PageMeta = ({ title, description, url, ogType = "website", noindex, childr
       <meta property="og:url" content={canonical} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta property="og:image" content={image ?? DEFAULT_OG_IMAGE} />
+      {!image && <meta property="og:image:width" content="1200" />}
+      {!image && <meta property="og:image:height" content="630" />}
+      <meta name="twitter:image" content={image ?? DEFAULT_OG_IMAGE} />
       {children}
     </Helmet>
   );
