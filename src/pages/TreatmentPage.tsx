@@ -4,13 +4,12 @@ import { ArrowLeft } from "lucide-react";
 import { clinic } from "@/config";
 import { treatments, getTreatment } from "@/lib/treatments";
 import Markdown from "@/components/Markdown";
+import { treatmentJsonLd, treatmentUrl } from "@/lib/treatmentMeta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TreatmentCTA from "@/components/TreatmentCTA";
 import WhatsAppChat from "@/components/WhatsAppChat";
 import treatmentHero from "@/assets/treatment-hero.jpg";
-
-const SITE_URL = "https://trinityhomeopathy.com";
 
 const TreatmentPage = () => {
   const { treatmentId } = useParams<{ treatmentId: string }>();
@@ -29,34 +28,22 @@ const TreatmentPage = () => {
     );
   }
 
-  const pageUrl = `${SITE_URL}/treatment/${treatment.id}`;
   const relatedTreatments = treatments.filter(t => t.id !== treatment.id).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background">
-      <PageMeta title={treatment.seoTitle} description={treatment.seoDescription} url={pageUrl} ogType="article">
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "MedicalWebPage",
-            name: treatment.pageTitle,
-            description: treatment.seoDescription,
-            url: pageUrl,
-            about: { "@type": "MedicalProcedure", name: treatment.pageTitle },
-            provider: { "@id": `${SITE_URL}/#business` },
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: "Treatments", item: `${SITE_URL}/#treatments` },
-              { "@type": "ListItem", position: 3, name: treatment.pageTitle, item: pageUrl },
-            ],
-          })}
-        </script>
+      <PageMeta
+        title={treatment.seoTitle}
+        description={treatment.seoDescription}
+        url={treatmentUrl(treatment.id)}
+        ogType="article"
+        image={treatment.ogImage}
+      >
+        {treatmentJsonLd(treatment.id, treatment, treatment.ogImage).map((data) => (
+          <script key={data["@type"]} type="application/ld+json">
+            {JSON.stringify(data)}
+          </script>
+        ))}
       </PageMeta>
 
       <Header />

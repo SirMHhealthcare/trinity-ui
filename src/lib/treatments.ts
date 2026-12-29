@@ -11,6 +11,10 @@
  * See src/content/treatments/README.md for the full format.
  */
 
+import { parseFrontMatter, resolveTreatmentFields, treatmentOgImage } from "@/lib/treatmentMeta";
+
+export { parseFrontMatter };
+
 export interface Treatment {
   /** URL slug, taken from the folder name */
   id: string;
@@ -34,6 +38,8 @@ export interface Treatment {
   image: string;
   /** Optional banner image URL for the treatment page */
   hero?: string;
+  /** Absolute URL of the card image used in link previews (copied to /og/ at build time) */
+  ogImage: string;
 }
 
 const contentFiles = import.meta.glob("/src/content/treatments/*/content.md", {
@@ -57,61 +63,31 @@ const folderOf = (path: string) => path.split("/").slice(-2, -1)[0];
 const byFolder = (files: Record<string, string>) =>
   Object.fromEntries(Object.entries(files).map(([path, url]) => [folderOf(path), url]));
 
-/** Minimal front matter parser: `key: value` lines between --- markers. */
-export const parseFrontMatter = (raw: string) => {
-  const match = raw.match(/^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) return { data: {} as Record<string, string | number>, body: raw };
-
-  const data: Record<string, string | number> = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const field = line.match(/^\s*([A-Za-z][\w-]*)\s*:\s*(.*?)\s*$/);
-    if (!field) continue;
-    const [, key, value] = field;
-    if (value.startsWith('"')) {
-      try {
-        data[key] = JSON.parse(value);
-        continue;
-      } catch {
-        /* fall through to plain text */
-      }
-    }
-    if (/^-?\d+(\.\d+)?$/.test(value)) data[key] = Number(value);
-    else data[key] = value.replace(/^'(.*)'$/, "$1").replace(/^"(.*)"$/, "$1");
-  }
-  return { data, body: match[2] };
-};
-
 const images = byFolder(imageFiles);
+const imageExt = Object.fromEntries(
+  Object.keys(imageFiles).map((path) => [folderOf(path), path.split(".").pop() as string])
+);
 const heroes = byFolder(heroFiles);
 
 export const treatments: Treatment[] = Object.entries(contentFiles)
   .map(([path, raw]): Treatment | null => {
     const id = folderOf(path);
     const { data, body } = parseFrontMatter(raw);
-    const str = (key: string) => (data[key] === undefined ? "" : String(data[key]).trim());
+    const fields = resolveTreatmentFields(data, body);
 
-    const title = str("title");
-    if (!title || !images[id]) {
+    if (!fields.title || !images[id]) {
       console.error(
-        `[treatments] Skipping "${id}": ${!title ? "content.md has no title" : "no image.jpg/png/webp in the folder"}.`
+        `[treatments] Skipping "${id}": ${!fields.title ? "content.md has no title" : "no image.jpg/png/webp in the folder"}.`
       );
       return null;
     }
 
-    const summary = str("summary");
-    const pageTitle = str("pageTitle") || title;
     return {
       id,
-      title,
-      order: typeof data.order === "number" ? data.order : 999,
-      summary,
-      cardDetail: str("cardDetail") || summary,
-      pageTitle,
-      seoTitle: str("seoTitle") || `${pageTitle} | Trinity Homeopathy`,
-      seoDescription: str("seoDescription") || summary,
-      body: body.trim(),
+      ...fields,
       image: images[id],
       hero: heroes[id],
+      ogImage: treatmentOgImage(id, imageExt[id]),
     };
   })
   .filter((t): t is Treatment => t !== null)
